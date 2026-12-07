@@ -1,0 +1,3 @@
+# Optional voice AI dependencies. Install only after reviewing each model's license.
+TTS==0.22.0
+faster-whisper>=1.1.0

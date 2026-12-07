@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FDFBF7">
+  <title>Patient activities · CareVoice MindCare</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="patient-app">
+  <header class="app-header">
+    <a class="brand" href="/patient" aria-label="CareVoice MindCare patient home">🧠 CareVoice MindCare</a>
+    <div class="header-actions">
+      <span id="langIndicator" class="header-chip" hidden><span id="langIndicatorText">English</span></span>
+      <button id="patientLogout" type="button" class="secondary small" hidden>Sign Out</button>
+    </div>
+  </header>
+
+  <main class="patient-main">
+    <section id="loginHero" class="hero">
+      <p class="tag">PATIENT PORTAL</p>
+      <h1>Enter your Patient ID to begin.</h1>
+      <p>Your caretaker registers this ID. After you take part, your results are saved for your care team to see. There is no time limit.</p>
+    </section>
+
+    <section id="loginPanel" class="panel">
+      <h2>Sign in with your Patient ID</h2>
+      <form id="login" class="row" autocomplete="on">
+        <label class="field" style="flex:1 1 260px">
+          <span>Patient ID</span>
+          <input id="patient_code" name="patient_code" placeholder="For example: P101" required autocomplete="username" inputmode="text">
+        </label>
+        <button class="patient-big-btn" type="submit">Continue</button>
+      </form>
+      <p id="msg" class="status error" role="status" hidden></p>
+    </section>
+
+    <section id="otpPanel" class="panel" hidden>
+      <h2>Enter your email verification code</h2>
+      <p id="otpInfo" class="note">A six-digit code has been sent to the patient email address registered by your caretaker.</p>
+      <form id="patientOtpForm" class="stack" autocomplete="one-time-code">
+        <label>Six-digit OTP <input id="patientOtp" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
+        <button class="patient-big-btn" type="submit">Verify and sign in</button>
+      </form>
+      <div class="btn-row"><button id="resendPatientOtp" type="button" class="secondary">Resend code</button><button id="changePatientId" type="button" class="secondary">Back to Patient ID</button></div>
+      <p id="otpMsg" class="status" role="status" hidden></p>
+    </section>
+
+    <!-- First-time / change language selection -->
+    <section id="langSection" class="panel" hidden>
+      <p class="tag">LANGUAGE</p>
+      <h2 id="langTitle">Choose your preferred language</h2>
+      <p id="langSub">Tap a language below. We will remember your choice and show instructions in that language. Voice availability depends on the voices installed on this device.</p>
+      <div id="langGrid" class="lang-grid" role="group" aria-label="Language choices"></div>
+    </section>
+
+    <!-- Patient dashboard -->
+    <section id="dash" hidden>
+      <div class="patient-greeting">
+        <div>
+          <h1 id="welcome">Welcome</h1>
+          <p id="dashboardSub">Choose one activity. You can take a break at any time.</p>
+        </div>
+      </div>
+
+      <div id="voiceControls"></div>
+      <div id="voiceBanner" class="status warning" role="status" hidden></div>
+
+      <div id="caretakerNote" class="caretaker-note" hidden>
+        <h3>Message from your caretaker</h3>
+        <p id="caretakerNoteText"></p>
+      </div>
+
+      <p id="activityIntro" class="activity-intro">Which activity would you like to do today?</p>
+      <div id="games" class="activity-grid" aria-live="polite"></div>
+
+      <div class="panel" style="margin-top:1.4rem">
+        <h2 id="caretakerHelpTitle">Caretaker assistance</h2>
+        <p id="caretakerHelpText" class="note">If you need help, ask your caretaker. You can take a break at any time.</p>
+        <p id="supportiveNote" class="note">Supportive activities only. Results are not a diagnosis or a clinical measure.</p>
+      </div>
+
+      <!-- Optional consented voice profile, kept from the original application -->
+      <section id="voicePanel" class="panel" hidden>
+        <details>
+          <summary><b id="voicePanelSummary">Optional: use a consented voice profile</b></summary>
+          <p id="voiceStatus" class="note">Checking your consented voice profile…</p>
+          <label for="voiceText" id="voiceTextLabel">Text to speak</label>
+          <textarea id="voiceText" rows="3" maxlength="1200" placeholder="Type a short message"></textarea>
+          <div class="row">
+            <select id="voiceLanguage" aria-label="Voice language">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="kn">Kannada</option>
+            </select>
+            <button id="speak" type="button" class="secondary">Speak in my saved voice</button>
+          </div>
+          <p id="voiceMsg" class="note" role="status"></p>
+          <audio id="voiceAudio" controls hidden></audio>
+          <details>
+            <summary id="convertSummary">Convert a recording (optional)</summary>
+            <p id="convertExplanation" class="note">Upload your speech to transcribe and re-synthesise it in your consented voice. Speech recognition and voice generation models must be enabled by the administrator.</p>
+            <input id="convertFile" type="file" accept="audio/*">
+            <button id="convert" type="button" class="secondary">Convert recording</button>
+            <p id="convertMsg" class="note" role="status"></p>
+            <audio id="convertAudio" controls hidden></audio>
+          </details>
+        </details>
+      </section>
+
+      <p id="askCaretakerNote" class="note">Ask your caretaker if you do not know your Patient ID. Take a break whenever you need one.</p>
+    </section>
+  </main>
+
+  <script src="/static/voice_guide.js"></script>
+  <script src="/static/patient.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+[
+  {
+    "file": "objects/apple.jpg",
+    "title": "Red apples fruit bowl",
+    "creator": null,
+    "license": "cc0",
+    "source": "https://www.rawpixel.com/image/6041947/photo-image-public-domain-fruit-red",
+    "provider": "rawpixel"
+  },
+  {
+    "file": "objects/cup.jpg",
+    "title": "Coffee Mug",
+    "creator": "Matt Bango",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/coffee-mug-JCEKFWH9O7",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "objects/key.jpg",
+    "title": "House Keys",
+    "creator": null,
+    "license": "cc0",
+    "source": "https://www.rawpixel.com/image/5969541/house-keys",
+    "provider": "rawpixel"
+  },
+  {
+    "file": "objects/book.jpg",
+    "title": "Open Book",
+    "creator": "Messala Ciulla",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/open-book-HDWDWONFBI",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "objects/flower.jpg",
+    "title": "Yellow Hibiscus Flower",
+    "creator": "Alabama Extension",
+    "license": "cc0",
+    "source": "https://www.flickr.com/photos/184594136@N08/52227388501",
+    "provider": "flickr"
+  },
+  {
+    "file": "objects/clock.jpg",
+    "title": "Wall Clock",
+    "creator": "wu yi",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/wall-clock-PFD4T6FBTZ",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "objects/ball.jpg",
+    "title": "Soccer Ball",
+    "creator": "Michal Jarmoluk",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/soccer-ball-LHHL7FKKVD",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "objects/hat.jpg",
+    "title": "Straw Hat",
+    "creator": "Alex%20Bl%u0103jan",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/straw-hat-R27ZN6PJ4S",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "objects/bread.jpg",
+    "title": "Bread Loaf",
+    "creator": null,
+    "license": "cc0",
+    "source": "https://www.rawpixel.com/image/5970492/bread-loaf",
+    "provider": "rawpixel"
+  },
+  {
+    "file": "objects/phone.jpg",
+    "title": "Smartphone Mobile",
+    "creator": "Negative Space",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/smartphone-mobile-O4V3KXZI1T",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "objects/car.jpg",
+    "title": "Red Car",
+    "creator": "Jay Mantri",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/red-car-77BA6D52D0",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "routines/wake_up.jpg",
+    "title": "DSC09732 through window glass",
+    "creator": "bratispixl",
+    "license": "cc0",
+    "source": "https://www.flickr.com/photos/95132112@N08/55107645299",
+    "provider": "flickr"
+  },
+  {
+    "file": "routines/brush_teeth.jpg",
+    "title": "Cozy still life of bamboo toothbrushes with toothpaste on a bamboo mat.",
+    "creator": "Nora Ferreirós",
+    "license": "cc0",
+    "source": "https://wordpress.org/photos/photo/574641d8aa/",
+    "provider": "wordpress"
+  },
+  {
+    "file": "routines/breakfast.jpg",
+    "title": "Bananas Blueberries",
+    "creator": "Nirzar Pangarkar",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/bananas-blueberries-2TUFJQXQ8Q",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "routines/walk.jpg",
+    "title": "Autumn Path",
+    "creator": "Tricia Gray",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/autumn-path-SBPB82MIOJ",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "memories/family_photo.jpg",
+    "title": "Nicely dressed family group photo iin the Edwardian era",
+    "creator": "snelson951",
+    "license": "cc0",
+    "source": "https://www.flickr.com/photos/106274066@N07/53629668470",
+    "provider": "flickr"
+  },
+  {
+    "file": "memories/garden.jpg",
+    "title": "Lantern Plants",
+    "creator": "Lisa Fotios",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/lantern-plants-RRHZANVQZM",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "memories/temple.jpg",
+    "title": "Hindu temple - many gods",
+    "creator": "GeorgeTan#5",
+    "license": "cc0",
+    "source": "https://www.flickr.com/photos/198109102@N06/53461040091",
+    "provider": "flickr"
+  },
+  {
+    "file": "memories/music.jpg",
+    "title": "Beautiful acoustic guitar, musical instrument",
+    "creator": null,
+    "license": "cc0",
+    "source": "https://www.rawpixel.com/image/6036948/photo-image-background-public-domain-free",
+    "provider": "rawpixel"
+  },
+  {
+    "file": "pairs/toothbrush.jpg",
+    "title": "Toothbrush Toothpaste",
+    "creator": "WDnet Studio",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/toothbrush-toothpaste-UD9953XS1H",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "pairs/toothpaste.jpg",
+    "title": "Minimal toothpaste tube mockup psd in black and white",
+    "creator": "skeyndor.oficial",
+    "license": "cc0",
+    "source": "https://www.flickr.com/photos/57794015@N05/51913423154",
+    "provider": "flickr"
+  },
+  {
+    "file": "pairs/shoe.jpg",
+    "title": "Leather Shoes",
+    "creator": "Markus Spiske",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/leather-shoes-DC246EC89C",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "pairs/sock.jpg",
+    "title": "Pair of Stockings",
+    "creator": "clevelandart",
+    "license": "cc0",
+    "source": "https://www.rawpixel.com/image/9637340/pair-stockings",
+    "provider": "rawpixel"
+  },
+  {
+    "file": "pairs/pen.jpg",
+    "title": "Office Work",
+    "creator": "Jeffrey Betts",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/office-work-91WZ32J28K",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "pairs/paper.jpg",
+    "title": "Writing on Blank Paper",
+    "creator": null,
+    "license": "cc0",
+    "source": "https://www.rawpixel.com/image/5970160/writing-blank-paper",
+    "provider": "rawpixel"
+  },
+  {
+    "file": "memories/picnic.jpg",
+    "title": "Picnic Food",
+    "creator": "Tohm Brigitte",
+    "license": "cc0",
+    "source": "https://stocksnap.io/photo/picnic-food-ZMJIH1NTZ1",
+    "provider": "stocksnap"
+  },
+  {
+    "file": "objects/fish.jpg",
+    "title": "Goldfish aquarium",
+    "creator": "Flickr contributor",
+    "license": "cc0",
+    "source": "https://live.staticflickr.com/65535/52322758877_299b16dfc4_b.jpg",
+    "provider": null
+  },
+  {
+    "file": "routines/tea.jpg",
+    "title": "Tea Coffee",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/B3DLIZ3ECI.jpg",
+    "provider": null
+  },
+  {
+    "file": "routines/read.jpg",
+    "title": "Person reading a book outside",
+    "creator": "Rawpixel / public domain",
+    "license": "cc0",
+    "source": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbnMyODgtaW1hZ2Uta3d2eWF2ZzEuanBn.jpg",
+    "provider": null
+  },
+  {
+    "file": "routines/lunch.jpg",
+    "title": "Kerala thali meal",
+    "creator": "WordPress Photo contributor",
+    "license": "cc0",
+    "source": "https://pd.w.org/2024/02/81665c4d9e0f22c31.71586250-1900x2048.jpeg",
+    "provider": null
+  },
+  {
+    "file": "routines/rest.jpg",
+    "title": "House Interior - person resting on a sofa",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/XHUYQFB7NB.jpg",
+    "provider": null
+  },
+  {
+    "file": "routines/dinner.jpg",
+    "title": "Bowl of soup with bread",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/WOZ7PQGMMI.jpg",
+    "provider": null
+  },
+  {
+    "file": "routines/sleep.jpg",
+    "title": "Woman sleeping in bed",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/MVXBTWQR0H.jpg",
+    "provider": null
+  },
+  {
+    "file": "memories/wedding.jpg",
+    "title": "Bride Groom",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/DTKNL1GBYT.jpg",
+    "provider": null
+  },
+  {
+    "file": "memories/festival.jpg",
+    "title": "Diwali Diya - Small Bowl-like Lamps Made of Mud",
+    "creator": "Flickr contributor",
+    "license": "cc0",
+    "source": "https://live.staticflickr.com/4869/31973396168_174d22ab2d_b.jpg",
+    "provider": null
+  },
+  {
+    "file": "memories/kitchen.jpg",
+    "title": "Sunlit Kitchen Serenity",
+    "creator": "Flickr contributor",
+    "license": "cc0",
+    "source": "https://live.staticflickr.com/65535/54628881112_2d16e637a5_b.jpg",
+    "provider": null
+  },
+  {
+    "file": "memories/cooking.jpg",
+    "title": "Pasta Flour",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/I4MIIMHZ5M.jpg",
+    "provider": null
+  },
+  {
+    "file": "memories/childhood_home.jpg",
+    "title": "Otford Palace Castle Cottages",
+    "creator": "Flickr contributor",
+    "license": "cc0",
+    "source": "https://live.staticflickr.com/65535/52388747751_064cb05439_b.jpg",
+    "provider": null
+  },
+  {
+    "file": "pairs/tea.jpg",
+    "title": "Tea Coffee",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/B3DLIZ3ECI.jpg",
+    "provider": null
+  },
+  {
+    "file": "pairs/lock.jpg",
+    "title": "Padlock Lock",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/4YOS7QUWRV.jpg",
+    "provider": null
+  },
+  {
+    "file": "pairs/reading.jpg",
+    "title": "Eyeglasses Book",
+    "creator": "StockSnap",
+    "license": "cc0",
+    "source": "https://cdn.stocksnap.io/img-thumbs/960w/OU5DSWRBTQ.jpg",
+    "provider": null
+  }
+]

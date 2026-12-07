@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FDFBF7">
+  <title>CareVoice MindCare</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/">🧠 CareVoice MindCare</a>
+    <div class="header-actions">
+      <a class="button secondary small" href="/patient">Patient activities</a>
+      <a class="button small" href="/caretaker/login">Caretaker sign in</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="tag">COGNITIVE SUPPORT · VOICE ASSISTANCE</p>
+      <h1>Care, practice and progress — together.</h1>
+      <p>A calm space for patients to practise familiar memory activities at their own pace, with a private caretaker workspace to manage patients, record observations and review activity history.</p>
+      <div class="btn-row">
+        <a class="button patient-big-btn" href="/patient">Open patient activities</a>
+        <a class="button secondary patient-big-btn" href="/caretaker/login">Open caretaker dashboard</a>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <article class="activity-card">
+        <div class="activity-head">
+          <span class="activity-icon" aria-hidden="true">🙂</span>
+          <div>
+            <h2 class="activity-title">Patient interface</h2>
+            <span class="level-badge">Large text · voice · six languages</span>
+          </div>
+        </div>
+        <p class="activity-desc">Sign in with a Patient ID, choose one of four familiar activities, and take a break whenever you need one. There are no countdowns or automatic timeouts.</p>
+        <div class="card-actions">
+          <a class="button" href="/patient">Open patient interface</a>
+        </div>
+      </article>
+
+      <article class="activity-card">
+        <div class="activity-head">
+          <span class="activity-icon" aria-hidden="true">🩺</span>
+          <div>
+            <h2 class="activity-title">Caretaker interface</h2>
+            <span class="level-badge">Private · OTP protected</span>
+          </div>
+        </div>
+        <p class="activity-desc">Register patients, link existing Patient IDs, record observations, save communication plans and review supportive progress reports.</p>
+        <div class="card-actions">
+          <a class="button secondary" href="/caretaker/login">Caretaker sign in</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="panel" style="margin-top:1.4rem">
+      <h2>Supportive, not diagnostic</h2>
+      <p class="note">CareVoice MindCare is an educational prototype. Activity scores are not a dementia diagnosis or a validated clinical measure. For health concerns, seek professional advice. Voice output depends on the languages installed on the device; the text is always shown on screen.</p>
+    </section>
+  </main>
+</body>
+</html>

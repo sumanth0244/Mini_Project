@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FDFBF7">
+  <title>Activity · CareVoice MindCare</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="patient-app">
+  <header class="app-header">
+    <a id="backDashLink" class="brand" href="/patient" aria-label="Back to activities">← Back to Activities</a>
+    <div class="header-actions">
+      <span id="level" class="header-chip">Level</span>
+      <a id="homeLink" class="button secondary small" href="/patient" aria-label="Home screen">🏠 Home</a>
+    </div>
+  </header>
+
+  <main class="patient-main">
+    <div id="voiceControls"></div>
+    <div id="voiceBanner" class="status warning" role="status" hidden></div>
+
+    <section id="langModal" class="panel" hidden>
+      <h2 id="langModalTitle">Choose your preferred language</h2>
+      <div id="langModalGrid" class="lang-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="activity-header">
+        <div>
+          <p id="activityTag" class="tag">COGNITIVE ACTIVITY</p>
+          <h1 id="title">Activity</h1>
+          <p id="instruction"></p>
+        </div>
+        <span id="stepBadge" class="steps" hidden></span>
+      </div>
+
+      <div id="gameToolbar" class="game-toolbar" role="group" aria-label="Activity controls">
+        <button id="listenAgain" type="button" class="small">🔊 <span data-label="listen">Listen Again</span></button>
+        <button id="stopAudio" type="button" class="small secondary">⏹️ <span data-label="stop">Stop Audio</span></button>
+        <button id="muteAudio" type="button" class="small secondary">🔇 <span data-label="mute">Mute Audio</span></button>
+        <button id="pauseBtn" type="button" class="small secondary">⏸️ <span data-label="pause">Pause Activity</span></button>
+        <button id="hintBtn" type="button" class="small secondary" hidden>💡 <span data-label="hint">Show Hint</span></button>
+        <button id="finishBtn" type="button" class="small danger">✅ <span data-label="finish">Finish Activity</span></button>
+      </div>
+
+      <div id="area" class="playarea" aria-live="polite">Loading your activity…</div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div class="btn-row">
+        <button id="submit" class="patient-big-btn" disabled>Submit Answer</button>
+        <button id="again" class="patient-big-btn secondary" hidden>Play Another Round</button>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <p id="gameNote" class="note">No time limit. Take a break whenever you need one. A caretaker can help or stop the activity.</p>
+  </main>
+
+  <div id="pauseOverlay" class="pause-overlay" hidden>
+    <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <h2 id="pauseTitle">Activity paused</h2>
+      <p id="pauseText">There is no rush. Resume when you are ready.</p>
+      <div class="btn-row" style="justify-content:center">
+        <button id="resumeBtn" class="patient-big-btn">Resume Activity</button>
+        <a id="pauseBackLink" class="button secondary" href="/patient">Back to Activities</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmOverlay" class="pause-overlay" hidden>
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Finish this activity?</h2>
+      <p id="confirmText">Your progress so far will be saved. You can play again later.</p>
+      <div class="btn-row">
+        <button id="cancelFinish" class="secondary">Cancel</button>
+        <button id="confirmFinish" class="success">Yes, Finish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>window.GAME_KEY={{ game_key|tojson }};</script>
+  <script src="/static/voice_guide.js"></script>
+  <script src="/static/game.js"></script>
+</body>
+</html>

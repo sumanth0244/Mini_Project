@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FDFBF7">
+  <title>Caretaker dashboard · CareVoice MindCare</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/caretaker">🧠 CareVoice MindCare</a>
+    <div class="header-actions">
+      <span id="caretakerName" class="header-chip" hidden>Caretaker</span>
+      <button id="logout" type="button" class="secondary small">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="caretaker-main">
+    <section class="hero">
+      <p class="tag">PRIVATE CARETAKER DASHBOARD</p>
+      <h1>Patient access, observations and progress.</h1>
+      <p>This dashboard only shows patients linked to your caretaker account. Individual reports open only after you select a patient. Activity scores are supportive, not a diagnosis.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Dashboard sections">
+      <button type="button" class="active" data-tab="patients" role="tab" aria-selected="true">Patients &amp; progress</button>
+      <button type="button" data-tab="observations" role="tab" aria-selected="false">Observations &amp; reminders</button>
+      <button type="button" data-tab="communication" role="tab" aria-selected="false">Communication Agent</button>
+      <button type="button" data-tab="voice" role="tab" aria-selected="false">Voice &amp; preferences</button>
+      <button type="button" data-tab="content" role="tab" aria-selected="false">Content &amp; repetition</button>
+    </div>
+
+    <!-- Patients and progress -->
+    <div id="tab-patients" class="tab-panel" role="tabpanel">
+      <section class="panel">
+        <h2>Add a patient to your care list</h2>
+        <p class="note">Create a new patient record or link an existing patient using their Patient ID.</p>
+        <div class="grid-2">
+          <div class="subpanel">
+            <h3>Register a new patient</h3>
+            <form id="add" class="stack">
+              <label>Patient ID <input name="patient_code" placeholder="For example: P101" required autocomplete="off"></label>
+              <label>Patient full name <input name="full_name" placeholder="Full name" required autocomplete="off"></label>
+              <label>Patient email address (required) <input name="email" type="email" placeholder="Patient’s own email address" required autocomplete="off"><small>The patient sign-in OTP will be sent to this email address. Do not enter the caretaker email unless it belongs to the patient.</small></label>
+              <label>Age (optional) <input name="age" type="number" min="1" max="120" placeholder="Age"></label>
+              <label>Caretaker name (optional) <input name="caregiver_name" placeholder="Caretaker name" autocomplete="off"></label>
+              <button type="submit">Register and add to my list</button>
+            </form>
+            <p id="msg" class="status" role="status" hidden></p>
+          </div>
+          <div class="subpanel">
+            <h3>Link an existing patient</h3>
+            <form id="linkPatient" class="stack">
+              <label>Existing Patient ID <input name="patient_code" placeholder="Existing Patient ID" required autocomplete="off"></label>
+              <button type="submit">Verify and add Patient ID</button>
+            </form>
+            <p id="linkMsg" class="status" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>My linked patients</h2>
+        <p class="note">Select one patient to view their individual report, or select 2–10 patients and choose Compare.</p>
+        <div id="patientChoices" class="patient-choices">Loading your patient list…</div>
+        <div class="btn-row actions">
+          <button id="viewOne" type="button">View selected patient's progress</button>
+          <button id="compare" type="button" class="secondary">Compare selected patients</button>
+        </div>
+        <p id="selectionMsg" class="status" role="status" hidden></p>
+      </section>
+
+      <section id="dash" class="panel" hidden>
+        <h2 id="welcome">Patient progress</h2>
+        <div id="progress"></div>
+      </section>
+
+      <section id="comparison" class="panel" hidden>
+        <h2>Multiple-patient progress comparison</h2>
+        <p class="note">Comparison is limited to the patients you selected.</p>
+        <div id="comparisonSummary"></div>
+        <h3>Average activity accuracy</h3>
+        <div id="comparisonChart" class="chart"></div>
+        <h3>Completed sessions</h3>
+        <div id="sessionChart" class="chart"></div>
+      </section>
+    </div>
+
+    <!-- Observations and reminders -->
+    <div id="tab-observations" class="tab-panel" role="tabpanel" hidden>
+      <section class="panel">
+        <h2>Record an observation</h2>
+        <p class="note">Observations help you notice patterns over time. They are not a diagnosis. Notes appear as a supportive message on the patient dashboard.</p>
+        <form id="observationForm" class="stack">
+          <label>Patient
+            <select id="observationPatient" name="patient_id" required><option value="">Select linked patient</option></select>
+          </label>
+          <div class="grid-2">
+            <label>Mood
+              <select name="mood">
+                <option value="">Not recorded</option>
+                <option value="happy">Happy and cheerful</option>
+                <option value="calm">Calm and peaceful</option>
+                <option value="sad">Sad or lonely</option>
+                <option value="tired">Tired or sleepy</option>
+                <option value="agitated">Agitated or restless</option>
+                <option value="withdrawn">Withdrawn or quiet</option>
+                <option value="engaged">Engaged and responsive</option>
+                <option value="normal">Usual mood</option>
+              </select>
+            </label>
+            <label>Preferred activities
+              <input name="preferred_activities" placeholder="For example: music, sorting, short walks" maxlength="500">
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>Hobbies and interests
+              <input name="hobbies" placeholder="For example: gardening, cooking, old songs" maxlength="500">
+            </label>
+            <label>Communication preferences
+              <input name="communication_preferences" placeholder="For example: short sentences, speak slowly" maxlength="500">
+            </label>
+          </div>
+          <label>Notes for the care team
+            <textarea name="notes" rows="3" maxlength="2000" placeholder="What did you notice today?"></textarea>
+          </label>
+          <button type="submit">Save observation</button>
+        </form>
+        <p id="observationMsg" class="status" role="status" hidden></p>
+        <h3>Recent observations</h3>
+        <div id="observationList" class="tablewrap"><p class="note">Select a patient and save an observation to see it here.</p></div>
+      </section>
+
+      <section class="panel">
+        <h2>Optional engagement reminders</h2>
+        <p class="note">Reminders are stored in this application only. They do not send email, SMS or push notifications.</p>
+        <form id="reminderForm" class="stack">
+          <label>Patient
+            <select id="reminderPatient" name="patient_id" required><option value="">Select linked patient</option></select>
+          </label>
+          <div class="grid-2">
+            <label>Reminder time <input type="time" name="reminder_time" required></label>
+            <label>Message (optional) <input name="message" maxlength="500" placeholder="For example: try a short activity after tea"></label>
+          </div>
+          <fieldset style="border:2px solid var(--border);border-radius:12px;padding:0.8rem">
+            <legend><b>Days</b></legend>
+            <div class="row" id="reminderDays">
+              <label><input type="checkbox" value="1" checked> Mon</label>
+              <label><input type="checkbox" value="2" checked> Tue</label>
+              <label><input type="checkbox" value="3" checked> Wed</label>
+              <label><input type="checkbox" value="4" checked> Thu</label>
+              <label><input type="checkbox" value="5" checked> Fri</label>
+              <label><input type="checkbox" value="6" checked> Sat</label>
+              <label><input type="checkbox" value="7" checked> Sun</label>
+            </div>
+          </fieldset>
+          <button type="submit">Save reminder</button>
+        </form>
+        <p id="reminderMsg" class="status" role="status" hidden></p>
+        <h3>Saved reminders</h3>
+        <div id="reminderList" class="tablewrap"><p class="note">Select a patient to see saved reminders.</p></div>
+      </section>
+    </div>
+
+    <!-- Communication Agent -->
+    <div id="tab-communication" class="tab-panel" role="tabpanel" hidden>
+      <section class="panel">
+        <h2>Personalized communication assistant</h2>
+        <p class="note">Describe the patient's interests, mood and behaviour. The rule-based Communication Agent suggests supportive topics, example sentences and an approach. It never diagnoses and uses no paid API.</p>
+        <form id="communicationForm" class="stack">
+          <label>Patient
+            <select id="communicationPatient" name="patient_id" required><option value="">Select linked patient</option></select>
+          </label>
+          <div class="grid-2">
+            <label>Plan language
+              <select name="language" id="communicationLanguage">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="kn">Kannada</option>
+                <option value="ml">Malayalam</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+              </select>
+            </label>
+            <label>Current mood
+              <select name="mood">
+                <option value="normal">Not sure / usual</option>
+                <option value="happy">Happy and cheerful</option>
+                <option value="calm">Calm and peaceful</option>
+                <option value="sad">Sad or lonely</option>
+                <option value="tired">Tired or sleepy</option>
+                <option value="agitated">Agitated or restless</option>
+                <option value="withdrawn">Withdrawn or quiet</option>
+                <option value="engaged">Engaged and responsive</option>
+              </select>
+            </label>
+          </div>
+          <label>Hobbies and interests
+            <textarea name="hobbies" rows="2" maxlength="500" placeholder="For example: music, gardening, cooking, family"></textarea>
+          </label>
+          <div class="grid-2">
+            <label>Behaviour today
+              <select name="behavior">
+                <option value="calm">Calm and cooperative</option>
+                <option value="alert">Alert and engaged</option>
+                <option value="confused">Confused or disoriented</option>
+                <option value="resistant">Resistant or uncooperative</option>
+                <option value="agitated">Agitated or upset</option>
+                <option value="sleepy">Very tired or drowsy</option>
+                <option value="normal">Usual behaviour</option>
+              </select>
+            </label>
+            <label>Communication preferences
+              <input name="communication_preferences" maxlength="500" placeholder="For example: short sentences, no rushing">
+            </label>
+          </div>
+          <label>Recent events or changes
+            <textarea name="recent_events" rows="2" maxlength="500" placeholder="Optional context, for example a family visit"></textarea>
+          </label>
+          <div class="btn-row">
+            <button type="submit">Generate communication plan</button>
+            <button type="button" id="communicationNew" class="secondary">Generate New Plan</button>
+            <button type="button" id="communicationSave" class="success" disabled>Save Plan</button>
+            <button type="button" id="communicationRead" class="secondary" disabled>🔊 Read Aloud</button>
+          </div>
+        </form>
+        <p id="communicationStatus" class="status" role="status" hidden></p>
+
+        <div id="communicationResults" hidden>
+          <h3 id="communicationPatientName"></h3>
+          <p><b>Recommended tone:</b> <span id="communicationTone"></span></p>
+          <h3>Key topics</h3><ul id="communicationTopics" class="list-plain"></ul>
+          <h3>Suggested messages</h3><ul id="communicationMessages" class="list-plain"></ul>
+          <h3>Communication strategy</h3><p id="communicationStrategy"></p>
+          <h3>Special considerations</h3><ul id="communicationConsiderations" class="list-plain"></ul>
+          <h3>Engagement activities</h3><ul id="communicationEngagement" class="list-plain"></ul>
+          <h3>What to avoid</h3><ul id="communicationAvoid" class="list-plain"></ul>
+          <div class="grid-2">
+            <div><h3>Support for confusion</h3><ul id="communicationConfusion" class="list-plain"></ul></div>
+            <div><h3>Support for agitation</h3><ul id="communicationAgitation" class="list-plain"></ul></div>
+          </div>
+          <p class="note" id="communicationDisclaimer"></p>
+        </div>
+
+        <h3>Saved plans</h3>
+        <div id="communicationPlans" class="tablewrap"><p class="note">Select a patient to see saved plans.</p></div>
+      </section>
+    </div>
+
+    <!-- Voice and preferences -->
+    <div id="tab-voice" class="tab-panel" role="tabpanel" hidden>
+      <section class="panel">
+        <h2>Patient language and voice preferences</h2>
+        <p class="note">These preferences apply to the patient interface. You can update them here without the patient's credentials.</p>
+        <form id="preferencesForm" class="stack">
+          <label>Patient
+            <select id="preferencesPatient" name="patient_id" required><option value="">Select linked patient</option></select>
+          </label>
+          <div class="grid-2">
+            <label>Preferred language
+              <select name="preferred_language" id="preferencesLanguage">
+                <option value="">Not selected</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="kn">Kannada</option>
+                <option value="ml">Malayalam</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+              </select>
+            </label>
+            <label>Speech speed
+              <input type="number" name="speech_speed" min="0.5" max="1.5" step="0.1" value="1.0">
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>Speech volume
+              <input type="number" name="speech_volume" min="0.1" max="1" step="0.1" value="1.0">
+            </label>
+            <label>Repeat interval (seconds)
+              <input type="number" name="repetition_interval" min="10" max="120" step="5" value="30">
+            </label>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" name="voice_enabled" checked> Voice enabled</label>
+            <label><input type="checkbox" name="auto_repeat_enabled" checked> Auto-repeat instructions</label>
+          </div>
+          <button type="submit">Save patient preferences</button>
+        </form>
+        <p id="preferencesMsg" class="status" role="status" hidden></p>
+      </section>
+
+      <section class="panel">
+        <h2>Consented voice profile (optional)</h2>
+        <p class="note">Upload only a recording whose speaker has explicitly agreed to this use. Voice cloning models must be enabled by the administrator; the browser voice is always the free default.</p>
+        <form id="voiceForm" class="stack">
+          <label>Patient
+            <select name="patient_id" id="voicePatient" required><option value="">Select linked patient</option></select>
+          </label>
+          <label>Speaker display name <input name="speaker_name" maxlength="120" placeholder="Speaker display name"></label>
+          <label>Recording <input name="file" type="file" accept="audio/*" required></label>
+          <label>Consent note <textarea name="consent_text" rows="2" maxlength="2000" placeholder="Consent note (minimum 10 characters)" required></textarea></label>
+          <label class="row"><input type="checkbox" name="consent" value="true" required> Speaker has personally consented</label>
+          <button type="submit">Save voice profile</button>
+        </form>
+        <p id="voiceMsg" class="status" role="status" hidden></p>
+        <p id="engineStatus" class="note"></p>
+        <h3>Saved voice profiles</h3>
+        <div id="voiceProfiles" class="tablewrap"><p class="note">Select a patient to see saved profiles.</p></div>
+      </section>
+    </div>
+
+    <!-- Shared content history and repetition prevention -->
+    <div id="tab-content" class="tab-panel" role="tabpanel" hidden>
+      <section class="panel">
+        <h2>Activity content and repetition</h2>
+        <p class="note">A plain-language view of which activities and pictures were recently shown. Questions are never repeated within one activity; recent questions are filtered in later sessions. This is not an agent log or a clinical measure.</p>
+        <form id="contentForm" class="stack">
+          <label>Patient
+            <select id="contentPatient" name="patient_id" required><option value="">Select linked patient</option></select>
+          </label>
+          <button type="submit">Show activity content history</button>
+        </form>
+        <p id="contentMsg" class="status" role="status" hidden></p>
+        <div id="contentSummary" hidden>
+          <h3>Repetition prevention</h3>
+          <p id="contentStatus" class="status success"></p>
+          <div class="grid-2">
+            <div><h3>Recently presented games</h3><div id="contentGames" class="tablewrap"></div></div>
+            <div><h3>Categories explored</h3><div id="contentCategories" class="tablewrap"></div></div>
+          </div>
+          <h3>Recently used questions</h3>
+          <div id="contentQuestions" class="tablewrap"></div>
+          <h3>Content settings</h3>
+          <form id="contentSettingsForm" class="stack">
+            <label>Recent questions to avoid
+              <input type="number" id="contentWindow" name="recent_window" min="1" max="50" step="1" value="5">
+            </label>
+            <div class="row">
+              <label><input type="checkbox" id="contentReuse" name="reuse_enabled"> Allow reuse after cooldown</label>
+              <label>Cooldown (days) <input type="number" id="contentCooldown" name="cooldown_days" min="1" max="365" value="30"></label>
+            </div>
+            <label>Preferred categories (comma separated)
+              <input type="text" id="contentPreferred" name="preferred_categories" maxlength="500">
+            </label>
+            <div class="btn-row">
+              <button type="submit">Save content settings</button>
+              <button type="button" id="refreshContent" class="secondary">Refresh content library</button>
+            </div>
+          </form>
+          <p id="contentSettingsMsg" class="status" role="status" hidden></p>
+          <p id="contentAvailability" class="note"></p>
+        </div>
+      </section>
+    </div>
+
+    <p class="note">This educational prototype is not a medical device. Activity scores are not a dementia diagnosis or validated clinical measure. For health concerns, seek professional advice.</p>
+  </main>
+
+  <script src="/static/caregiver.js"></script>
+</body>
+</html>

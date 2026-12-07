@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FDFBF7">
+  <title>Verify Email OTP · CareVoice MindCare</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-page">
+  <header class="app-header">
+    <a class="brand" href="/">🧠 CareVoice MindCare</a>
+    <a class="button secondary small" href="/caretaker/login">Caretaker sign in</a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <span class="auth-badge">EMAIL OTP VERIFICATION</span>
+      <h1>Verify your 6-digit code</h1>
+      {% if pending_email %}
+        <p class="auth-sub">
+          Enter the 6-digit verification code sent to <strong>{{ pending_email }}</strong>
+          {% if pending_code %}(ID: <strong>{{ pending_code }}</strong>){% endif %}.
+          The code expires in {{ otp_minutes }} minutes.
+        </p>
+      {% else %}
+        <p class="auth-sub">No active verification session was found. Please register or sign in first to receive an OTP.</p>
+      {% endif %}
+
+      <p id="msg" class="status" role="status" aria-live="polite" hidden></p>
+
+      <form id="verifyForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="otpInput">6-digit email OTP</label>
+          <input id="otpInput" class="otp-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code" required>
+        </div>
+
+        <button type="submit" id="verifyBtn" {% if not pending_email %}disabled{% endif %}>
+          <span class="btn-label">{% if purpose == 'register' %}Verify and activate account{% else %}Verify and open dashboard{% endif %}</span>
+        </button>
+
+        <button type="button" id="resendBtn" class="button secondary" {% if not pending_email %}disabled{% endif %}>
+          Resend OTP
+        </button>
+      </form>
+
+      <p class="auth-links">
+        <a href="/caretaker/login">← Back to sign in</a> · <a href="/caretaker/register">Create new account</a>
+      </p>
+    </section>
+
+    <p class="note">For security, OTPs expire after {{ otp_minutes }} minutes and lock after 5 incorrect attempts.</p>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const msgBox = $('msg');
+    const verifyBtn = $('verifyBtn');
+    const resendBtn = $('resendBtn');
+    const defaultLabel = verifyBtn.querySelector('.btn-label').textContent;
+
+    function showMsg(text, type) {
+      msgBox.textContent = text;
+      msgBox.className = 'status ' + (type || 'error');
+      msgBox.hidden = !text;
+    }
+
+    function setLoading(loading) {
+      verifyBtn.disabled = loading;
+      resendBtn.disabled = loading;
+      verifyBtn.querySelector('.btn-label').textContent = loading ? 'Verifying…' : defaultLabel;
+    }
+
+    $('verifyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const otp = $('otpInput').value.trim();
+      if (!/^[0-9]{6}$/.test(otp)) {
+        showMsg('Please enter the 6-digit numeric OTP sent to your email.', 'error');
+        return;
+      }
+      setLoading(true);
+      try {
+        const r = await fetch('/api/caretaker/verify-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ otp }),
+        });
+        const d = await r.json();
+        if (!r.ok) {
+          showMsg(d.error || 'OTP verification failed.', 'error');
+          setLoading(false);
+          return;
+        }
+        showMsg(d.message || 'Verified. Redirecting…', 'success');
+        location.href = d.redirect || '/caretaker';
+      } catch (err) {
+        showMsg('Network error. Please try again.', 'error');
+        setLoading(false);
+      }
+    });
+
+    resendBtn.addEventListener('click', async () => {
+      resendBtn.disabled = true;
+      try {
+        const r = await fetch('/api/caretaker/resend-otp', { method: 'POST' });
+        const d = await r.json();
+        showMsg(d.message || d.error || 'Could not resend OTP.', r.ok ? 'success' : 'error');
+      } catch (err) {
+        showMsg('Network error while resending OTP.', 'error');
+      } finally {
+        resendBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

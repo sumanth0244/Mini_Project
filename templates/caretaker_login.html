@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FDFBF7">
+  <title>Caretaker Sign In · CareVoice MindCare</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-page">
+  <header class="app-header">
+    <a class="brand" href="/">🧠 CareVoice MindCare</a>
+    <a class="button secondary small" href="/patient">Patient activities</a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <span class="auth-badge">CARETAKER SIGN IN</span>
+      <h1>Welcome back</h1>
+      <p class="auth-sub">Sign in with your Caretaker ID and registered email. We will send a 6-digit OTP to verify your session.</p>
+
+      <p id="msg" class="status" role="status" aria-live="polite" hidden></p>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="loginCode">Caretaker ID</label>
+          <input id="loginCode" name="caretaker_code" placeholder="For example: CARE-001" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label for="loginEmail">Registered email address</label>
+          <input id="loginEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+
+        <button type="submit" id="loginBtn">
+          <span class="btn-label">Send email OTP</span>
+        </button>
+      </form>
+
+      <p class="note" style="margin-top:1rem">New to CareVoice MindCare?</p>
+      <a href="/caretaker/register" id="createAccountBtn" class="button secondary">Create new caretaker account</a>
+
+      <p class="auth-links">
+        <a href="/">← Back to home</a>
+      </p>
+    </section>
+
+    <p class="note">OTP delivery uses the Gmail SMTP settings configured in your local <code>.env</code> file. No paid service is used.</p>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const msgBox = $('msg');
+    const loginBtn = $('loginBtn');
+
+    function showMsg(text, type) {
+      msgBox.textContent = text;
+      msgBox.className = 'status ' + (type || 'error');
+      msgBox.hidden = !text;
+    }
+
+    function setLoading(loading) {
+      loginBtn.disabled = loading;
+      loginBtn.querySelector('.btn-label').textContent = loading ? 'Sending OTP…' : 'Send email OTP';
+    }
+
+    if (new URLSearchParams(location.search).get('verified') === '1') {
+      showMsg('Email verified. Your caretaker account is now active. Sign in below.', 'success');
+    }
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = $('loginCode').value.trim();
+      const email = $('loginEmail').value.trim();
+      if (!code || !email) {
+        showMsg('Please enter both your Caretaker ID and registered email.', 'error');
+        return;
+      }
+      setLoading(true);
+      try {
+        const r = await fetch('/api/caretaker/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ caretaker_code: code, email }),
+        });
+        const d = await r.json();
+        if (!r.ok) {
+          showMsg(d.error || 'Unable to sign in.', 'error');
+          setLoading(false);
+          return;
+        }
+        showMsg(d.message || 'OTP sent. Redirecting…', 'success');
+        location.href = d.redirect || '/caretaker/verify-otp';
+      } catch (err) {
+        showMsg('Network error. Please check that the server is running.', 'error');
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
