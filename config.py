@@ -21,5 +21,9 @@ class Config:
     SMTP_USER = os.getenv('SMTP_USER', '').strip()
     SMTP_PASSWORD = os.getenv('SMTP_PASSWORD', '')
     SMTP_FROM = os.getenv('SMTP_FROM', '').strip()
+    # HTTPS email API (Brevo) for cloud hosts like Railway that block outbound SMTP
+    BREVO_API_KEY = os.getenv('BREVO_API_KEY', '').strip()
+    BREVO_SENDER_EMAIL = os.getenv('BREVO_SENDER_EMAIL', '').strip()
+    BREVO_SENDER_NAME = os.getenv('BREVO_SENDER_NAME', 'CareVoice MindCare').strip() or 'CareVoice MindCare'
     OTP_MINUTES = max(2, min(15, int(os.getenv('OTP_MINUTES', '5'))))
     MAX_CONTENT_LENGTH = 20 * 1024 * 1024

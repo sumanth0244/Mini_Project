@@ -66,6 +66,7 @@ if TEST_DB_ENABLED:
         SMTP_HOST="",
         SMTP_USER="",
         SMTP_PASSWORD="",
+        BREVO_API_KEY="",
         ENABLE_XTTS="false",
         ENABLE_WHISPER="false",
     )

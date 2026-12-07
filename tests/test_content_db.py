@@ -29,7 +29,7 @@ if ENABLED:
         raise RuntimeError("Refusing destructive tests: database name must contain 'test'")
     os.environ.update(DB_HOST=host, DB_PORT=str(port), DB_USER=user, DB_PASSWORD=password,
                       DB_NAME=name, FLASK_SECRET_KEY="test-secret", SESSION_COOKIE_SECURE="false",
-                      SMTP_HOST="", SMTP_USER="", SMTP_PASSWORD="",
+                      SMTP_HOST="", SMTP_USER="", SMTP_PASSWORD="", BREVO_API_KEY="",
                       ENABLE_XTTS="false", ENABLE_WHISPER="false")
 
     from app import app, NAMES  # noqa: E402

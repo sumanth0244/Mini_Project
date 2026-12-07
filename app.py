@@ -2,6 +2,7 @@ from pathlib import Path
 from uuid import uuid4
 import json
 import os, re, shutil, logging, smtplib, secrets, time
+import urllib.error, urllib.request
 from collections import deque
 from datetime import datetime, timedelta
 import mysql.connector
@@ -149,15 +150,66 @@ def patient_required(fn):
 
 EMAIL_RE=re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 
+def _send_via_brevo(to_email, subject, body):
+    """Send transactional email via Brevo HTTPS API (works on hosts that block SMTP)."""
+    sender_email = Config.BREVO_SENDER_EMAIL or Config.SMTP_FROM or Config.SMTP_USER
+    if not sender_email:
+        raise RuntimeError('Brevo sender email is not configured. Set BREVO_SENDER_EMAIL (or SMTP_FROM / SMTP_USER).')
+    payload = json.dumps({
+        'sender': {'name': Config.BREVO_SENDER_NAME, 'email': sender_email},
+        'to': [{'email': to_email}],
+        'subject': subject,
+        'textContent': body,
+    }).encode('utf-8')
+    req = urllib.request.Request(
+        'https://api.brevo.com/v3/smtp/email',
+        data=payload,
+        headers={
+            'api-key': Config.BREVO_API_KEY,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'User-Agent': 'CareVoice-MindCare/1.0',
+        },
+        method='POST',
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            resp.read()
+    except urllib.error.HTTPError as e:
+        detail = ''
+        try:
+            detail = e.read().decode('utf-8', errors='replace')[:300]
+        except Exception:
+            detail = str(e.reason)
+        raise RuntimeError(f'Brevo email delivery failed ({e.code}): {detail}') from e
+    except urllib.error.URLError as e:
+        raise RuntimeError(f'Brevo email delivery failed: {e.reason}') from e
+
+def send_otp_email(to_email, subject, body):
+    """Send an OTP email via Brevo HTTPS API when configured, otherwise via SMTP."""
+    if Config.BREVO_API_KEY:
+        _send_via_brevo(to_email, subject, body)
+        return
+    if not Config.SMTP_HOST or not Config.SMTP_USER or not Config.SMTP_PASSWORD:
+        raise RuntimeError('Email OTP is not configured. Set BREVO_API_KEY (or SMTP_HOST, SMTP_USER and SMTP_PASSWORD).')
+    from email.message import EmailMessage
+    msg = EmailMessage()
+    msg['Subject'] = subject
+    msg['From'] = Config.SMTP_FROM or Config.SMTP_USER
+    msg['To'] = to_email
+    msg.set_content(body)
+    with smtplib.SMTP(Config.SMTP_HOST, Config.SMTP_PORT, timeout=20) as server:
+        server.starttls()
+        server.login(Config.SMTP_USER, Config.SMTP_PASSWORD)
+        server.send_message(msg)
+
 def send_caretaker_otp(email, otp, purpose='login'):
- if not Config.SMTP_HOST or not Config.SMTP_USER or not Config.SMTP_PASSWORD:
-  raise RuntimeError('Email OTP is not configured. Set SMTP_HOST, SMTP_USER and SMTP_PASSWORD in .env.')
- from email.message import EmailMessage
  action='registration' if purpose=='register' else 'login'
- msg=EmailMessage(); msg['Subject']=f'Your CareVoice MindCare {action} code'; msg['From']=Config.SMTP_FROM or Config.SMTP_USER; msg['To']=email
- msg.set_content(f'Your CareVoice MindCare {action} verification code is {otp}. It expires in {Config.OTP_MINUTES} minutes. If you did not request this code, ignore this email.')
- with smtplib.SMTP(Config.SMTP_HOST,Config.SMTP_PORT,timeout=20) as server:
-  server.starttls(); server.login(Config.SMTP_USER,Config.SMTP_PASSWORD); server.send_message(msg)
+ send_otp_email(
+  email,
+  f'Your CareVoice MindCare {action} code',
+  f'Your CareVoice MindCare {action} verification code is {otp}. It expires in {Config.OTP_MINUTES} minutes. If you did not request this code, ignore this email.',
+ )
 
 def issue_caretaker_otp(caretaker_id, email, purpose='login'):
  otp=f'{secrets.randbelow(1000000):06d}'; digest=generate_password_hash(otp)
@@ -171,13 +223,11 @@ def issue_caretaker_otp(caretaker_id, email, purpose='login'):
   raise
 
 def send_patient_otp(email, otp):
- if not Config.SMTP_HOST or not Config.SMTP_USER or not Config.SMTP_PASSWORD:
-  raise RuntimeError('Patient email OTP is not configured. Set SMTP_HOST, SMTP_USER and SMTP_PASSWORD in .env.')
- from email.message import EmailMessage
- msg=EmailMessage(); msg['Subject']='Your CareVoice MindCare patient sign-in code'; msg['From']=Config.SMTP_FROM or Config.SMTP_USER; msg['To']=email
- msg.set_content(f'Your CareVoice MindCare patient sign-in OTP is {otp}. It expires in {Config.OTP_MINUTES} minutes and can only be used once. If you did not request this code, ignore this email.')
- with smtplib.SMTP(Config.SMTP_HOST,Config.SMTP_PORT,timeout=20) as server:
-  server.starttls(); server.login(Config.SMTP_USER,Config.SMTP_PASSWORD); server.send_message(msg)
+ send_otp_email(
+  email,
+  'Your CareVoice MindCare patient sign-in code',
+  f'Your CareVoice MindCare patient sign-in OTP is {otp}. It expires in {Config.OTP_MINUTES} minutes and can only be used once. If you did not request this code, ignore this email.',
+ )
 
 def issue_patient_otp(patient_id, email):
  otp=f'{secrets.randbelow(1000000):06d}'; digest=generate_password_hash(otp)
