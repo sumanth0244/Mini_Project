@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 import mysql.connector
 from functools import wraps
 from flask import Flask, request, jsonify, render_template, session, redirect, url_for, send_from_directory
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 from config import Config
 from models import conn, one, all, run, create_patient
@@ -70,6 +71,9 @@ try:
 except Exception:
     logger.exception('Question bank registry refresh skipped')
 app=Flask(__name__); app.config.from_object(Config)
+# Respect reverse-proxy headers (e.g. Railway TLS termination) so request.host_url
+# and Origin checks use the external https:// scheme and host.
+app.wsgi_app=ProxyFix(app.wsgi_app,x_for=1,x_proto=1,x_host=1,x_prefix=1)
 
 # Return human-readable ISO timestamps so the dashboards can format them
 # consistently without guessing at RFC 822 date strings.
@@ -119,8 +123,8 @@ def same_origin_guard():
     if request.method in {'POST','PUT','PATCH','DELETE'} and request.path.startswith('/api/'):
         origin=request.headers.get('Origin')
         if origin:
-            allowed=request.host_url.rstrip('/')
-            if origin.rstrip('/')!=allowed:
+            allowed=request.host_url.rstrip('/').lower()
+            if origin.rstrip('/').lower()!=allowed:
                 return api_error('Request origin is not allowed.',403)
     return None
 
